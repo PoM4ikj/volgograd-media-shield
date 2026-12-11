@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#26292E">
+  <title>Волгоград Медиа Щит — наружная реклама в Волгограде</title>
+  <meta name="description" content="Выберите билборд, LED-экран или ситилайт на карте Волгограда и рассчитайте стоимость размещения.">
+  <link rel="icon" href="images/logo/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/normalize.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/adaptive.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="#top">
+      <img class="brand-mark" src="images/logo/logo.svg" alt="" width="37" height="34">
+      <b>ВОЛГОГРАД<br>МЕДИА ЩИТ</b>
+    </a>
+    <button id="burger" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Открыть меню">
+      <span></span>
+    </button>
+    <nav id="navigation" aria-label="Разделы сайта">
+      <a href="#about">О компании</a>
+      <a href="#map">Карта размещений</a>
+      <a href="#formats">Форматы</a>
+      <a href="#prices">Прайс-лист</a>
+      <a href="#calc">Форма заявки</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <a class="action small" href="#calc">Рассчитать стоимость</a>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="intro">
+        <span class="eyebrow">Наружная реклама в Волгограде</span>
+        <h1>Твой бренд<br>на главных<br><em>улицах города.</em></h1>
+        <p>Билборды, LED-экраны и ситилайты на ключевых магистралях Волгограда.</p>
+        <div class="buttons">
+          <a class="action" href="#calc">Рассчитать стоимость</a>
+          <a class="maplink" href="#map">Открыть карту</a>
+        </div>
+      </div>
+      <figure>
+        <img src="images/hero/campaign.svg" alt="Жёлтый билборд с монограммой ВМЩ">
+      </figure>
+    </section>
+
+    <section id="about">
+      <div class="heading">
+        <h2>О компании</h2>
+        <p>«Волгоград Медиа Щит» помогает местному бизнесу и маркетологам подобрать рекламную поверхность на маршруте своей аудитории. Локацию, формат и бюджет можно сравнить до обращения к менеджеру.</p>
+      </div>
+      <p class="note">Показатели учебного примера</p>
+      <div class="metrics">
+        <div><b>84</b>рекламные поверхности</div>
+        <div><b>120 тыс.</b>контактов с рекламой в день</div>
+        <div><b>8 лет</b>опыта размещения</div>
+        <div><b>2 дня</b>на монтаж постера</div>
+      </div>
+    </section>
+
+    <section id="map">
+      <div class="heading">
+        <h2>Карта размещений</h2>
+        <p>Выберите район или приблизьте карту. Нажмите на группу, чтобы увидеть отдельные щиты, и на метку, чтобы открыть карточку.</p>
+      </div>
+      <div class="filters">
+        <label>
+          Район Волгограда
+          <select id="mapDistrict">
+            <option value="">Весь город</option>
+          </select>
+        </label>
+        <output id="found" aria-live="polite"></output>
+        <div class="mapLegend" aria-label="Условные обозначения карты">
+          <span><img src="images/map-points/pin-default.svg" alt="" width="20" height="20"> Конструкция</span>
+          <span><img src="images/map-points/pin-active.svg" alt="" width="20" height="20"> Выбрана</span>
+          <span><img src="images/map-points/pin-cluster.svg" alt="" width="20" height="20"> Группа щитов</span>
+        </div>
+      </div>
+      <div class="maplayout">
+        <div id="cityMap" tabindex="0" role="region" aria-label="Интерактивная карта рекламных площадок Волгограда">
+          <div class="mapZoom">
+            <button type="button" data-zoom="in" aria-label="Приблизить карту">+</button>
+            <button type="button" data-zoom="out" aria-label="Отдалить карту">−</button>
+          </div>
+          <small class="mapSource">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></small>
+        </div>
+        <aside id="siteCard">
+          <span class="eyebrow">Место для рекламы</span>
+          <h3 id="place"></h3>
+          <span id="status"></span>
+          <p id="address"></p>
+          <p id="details"></p>
+          <a id="osmSource" target="_blank" rel="noopener">Объект в OpenStreetMap</a>
+          <b id="rate"></b>
+          <button id="choose" type="button" class="action">Добавить в расчёт</button>
+        </aside>
+      </div>
+      <p class="note" id="mapNote">Координаты щитов — из данных OpenStreetMap на 24 июля 2026 года. Наличие конструкции и свободные даты уточняйте у оператора. Для предварительного расчёта применён тариф билборда 3×6 м.</p>
+    </section>
+
+    <section id="formats">
+      <h2>Форматы</h2>
+      <div class="rows" id="rows"></div>
+    </section>
+
+    <section id="prices">
+      <div class="heading">
+        <h2>Прайс-лист</h2>
+        <p>Учебные тарифы за одну сторону. При аренде от трёх месяцев скидка 10%, от шести — 15%. Печать и монтаж оплачиваются один раз.</p>
+      </div>
+      <div class="tableScroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Формат</th>
+              <th>Зона</th>
+              <th>1 мес.</th>
+              <th>3–5 мес.¹</th>
+              <th>6–12 мес.¹</th>
+              <th>Печать</th>
+              <th>Монтаж</th>
+            </tr>
+          </thead>
+          <tbody id="tariffs"></tbody>
+        </table>
+      </div>
+      <p class="note">¹ Цена за месяц с учётом скидки. В центре применяется коэффициент 1,2.</p>
+      <a class="action small" href="docs/price-list-2026.pdf" download>
+        <img class="btn-icon" src="images/icons/download.svg" alt="" width="18" height="18">
+        Скачать прайс-лист · PDF
+      </a>
+    </section>
+
+    <section id="calc">
+      <div class="heading">
+        <h2>Форма заявки</h2>
+        <p>Рассчитайте стоимость размещения и оставьте контакты для согласования дат. Итоговый расчёт можно скачать.</p>
+      </div>
+      <form id="booking" class="request">
+        <div class="config">
+          <h3>Расчёт стоимости</h3>
+          <div class="fieldgrid">
+            <label>Формат<select id="format"></select></label>
+            <label>Район размещения<select id="zone"></select></label>
+            <label class="wide">Площадка<select id="location"></select></label>
+            <label>Срок, месяцев<select id="duration"></select></label>
+            <label>Количество сторон<select id="sides"></select></label>
+          </div>
+          <div class="extras">
+            <label><input id="print" type="checkbox"> Печать баннера</label>
+            <label><input id="install" type="checkbox"> Первичный монтаж</label>
+          </div>
+        </div>
+        <div class="summary">
+          <h3>Ваш расчёт</h3>
+          <div id="breakdown"></div>
+          <div class="total">
+            <span>Итого</span>
+            <output id="sum" aria-live="polite"></output>
+          </div>
+          <button type="button" class="textBtn" id="save">Скачать расчёт</button>
+          <label>Имя или компания<input name="name" autocomplete="name" required minlength="2" maxlength="100"></label>
+          <label>Телефон<input type="tel" name="phone" autocomplete="tel" placeholder="+7 (___) ___-__-__" required maxlength="25"></label>
+          <label class="consent">
+            <input name="consent" type="checkbox" required>
+            <span>Согласен на обработку данных согласно <a href="docs/privacy.pdf" target="_blank" rel="noopener">политике конфиденциальности</a>.</span>
+          </label>
+          <button class="action" type="submit">Отправить заявку</button>
+          <p class="feedback" role="status"></p>
+        </div>
+      </form>
+    </section>
+
+    <section id="contacts">
+      <div class="heading">
+        <h2>Контакты</h2>
+        <p>Отдел продаж «Волгоград Медиа Щит»</p>
+      </div>
+      <div class="contactGrid">
+        <div class="direct">
+          <a href="tel:+78442550190">+7 (8442) 55-01-90</a>
+          <a href="mailto:info@vlg-mediashit.ru">info@vlg-mediashit.ru</a>
+          <p>Учебный адрес офиса: Волгоград, проспект имени В. И. Ленина, 24.<br>Часы работы: понедельник — пятница, 08:00–12:00.</p>
+        </div>
+        <form id="callback">
+          <h3>Заказать обратный звонок</h3>
+          <label>Имя<input name="name" required minlength="2" maxlength="100" autocomplete="name"></label>
+          <label>Телефон<input type="tel" name="phone" required maxlength="25" autocomplete="tel" placeholder="+7 (___) ___-__-__"></label>
+          <label class="consent">
+            <input name="consent" type="checkbox" required>
+            <span>Согласен на обработку данных согласно <a href="docs/privacy.pdf" target="_blank" rel="noopener">политике конфиденциальности</a>.</span>
+          </label>
+          <button class="action" type="submit">Заказать звонок</button>
+          <p class="feedback" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>
+      <a class="brand" href="#top">
+        <img class="brand-mark" src="images/logo/logo.svg" alt="" width="37" height="34">
+        <b>ВОЛГОГРАД<br>МЕДИА ЩИТ</b>
+      </a>
+      <p>Твой бренд на главных улицах города.</p>
+      <small>© 2026 Волгоград Медиа Щит</small>
+    </div>
+    <nav id="footNav" aria-label="Навигация в подвале"></nav>
+    <div class="footdocs">
+      <a href="docs/price-list-2026.pdf" download>Прайс-лист · PDF</a>
+      <a href="docs/privacy.pdf" download>Политика конфиденциальности · PDF</a>
+    </div>
+  </footer>
+
+  <div id="confirmModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-backdrop" data-modal-close></div>
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" data-modal-close aria-label="Закрыть окно">
+        <img src="images/icons/close.svg" alt="" width="18" height="18">
+      </button>
+      <img class="modal-icon" src="images/icons/check.svg" alt="" width="44" height="44">
+      <h3 id="modalTitle">Заявка отправлена</h3>
+      <p id="modalMessage" class="modal-text"></p>
+      <div id="modalDetails" class="modal-details"></div>
+      <div class="modal-actions">
+        <button type="button" id="modalOk" class="action" data-modal-close>Понятно</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/calculator.js"></script>
+  <script src="js/form-handler.js"></script>
+</body>
+</html>
